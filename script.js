@@ -238,3 +238,115 @@ document.getElementById("newTransaction").addEventListener("click", function () 
 
     updateCart();
 });
+
+// Process payment and generate receipt
+document.getElementById("pay").addEventListener("click", function () {
+
+    // Prevent duplicate payments
+    if (transactionPaid) {
+        checkoutMessage.textContent =
+            "Transaction already paid. Start a new transaction.";
+        checkoutMessage.style.color = "red";
+        return;
+    }
+
+    // Check if the cart is empty
+    if (cart.length === 0) {
+        checkoutMessage.textContent = "Your shopping cart is empty.";
+        checkoutMessage.style.color = "red";
+        return;
+    }
+
+    let subtotal = 0;
+
+    // Get current date and time
+    let now = new Date();
+
+    // Clear previous receipt
+    receiptContent.innerHTML = "";
+
+    // Display date and time
+    let date = document.createElement("p");
+    date.textContent = "Date: " + now.toLocaleDateString();
+    receiptContent.appendChild(date);
+
+    let time = document.createElement("p");
+    time.textContent = "Time: " + now.toLocaleTimeString();
+    receiptContent.appendChild(time);
+
+    // Create receipt table
+    let table = document.createElement("table");
+
+    table.innerHTML = `
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Unit Price</th>
+                <th>Units</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+    `;
+
+    let tableBody = document.createElement("tbody");
+
+    // Display each purchased product
+    for (let i = 0; i < cart.length; i++) {
+
+        let item = cart[i];
+
+        let itemTotal = Math.round(item.price * 100)
+                        * item.quantity;
+
+        subtotal += itemTotal;
+
+        let row = document.createElement("tr");
+
+        let values = [
+            item.name,
+            "$" + item.price.toFixed(2),
+            item.quantity,
+            "$" + (itemTotal / 100).toFixed(2)
+        ];
+
+        for (let j = 0; j < values.length; j++) {
+            let cell = document.createElement("td");
+            cell.textContent = values[j];
+            row.appendChild(cell);
+        }
+
+        tableBody.appendChild(row);
+    }
+
+    table.appendChild(tableBody);
+    receiptContent.appendChild(table);
+
+    // Calculate 5% tax and grand total in cents
+    let tax = Math.round(subtotal * 0.05);
+    let grandTotal = subtotal + tax;
+
+    // Display receipt totals
+    let totals = document.createElement("div");
+
+    totals.innerHTML = `
+        <hr>
+        <p>Subtotal: $${(subtotal / 100).toFixed(2)}</p>
+        <p>Tax (5%): $${(tax / 100).toFixed(2)}</p>
+        <hr>
+        <p class="grand-total">
+            Grand Total: $${(grandTotal / 100).toFixed(2)}
+        </p>
+        <hr>
+        <p style="text-align: center;">
+            Thank you for shopping!
+        </p>
+    `;
+
+    receiptContent.appendChild(totals);
+
+    // Mark transaction as paid
+    transactionPaid = true;
+
+    checkoutMessage.textContent = "Payment successful!";
+    checkoutMessage.style.color = "green";
+});
