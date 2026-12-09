@@ -1,0 +1,220 @@
+
+/* General website styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Website header */
+header {
+    background-color: #172536;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #cbd5e1;
+}
+
+/* Three-column layout */
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 25px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* Section panels */
+.panel {
+    background-color: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.panel h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+    text-align: center;
+}
+
+h3 {
+    font-size: 17px;
+    margin-top: 20px;
+}
+
+/* Input fields and dropdown menus */
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: white;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #93c5fd;
+}
+
+/* General button styling */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Number keypad */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.keypad button {
+    margin: 0;
+    padding: 15px;
+    background-color: #e2e8f0;
+    color: #1e293b;
+    font-size: 18px;
+}
+
+.keypad button:hover {
+    background-color: #cbd5e1;
+}
+
+/* Unit display */
+#units {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    background-color: #f8fafc;
+}
+
+/* New transaction button */
+#newTransaction {
+    background-color: #475569;
+}
+
+#newTransaction:hover {
+    background-color: #334155;
+}
+
+/* Payment button */
+#pay {
+    background-color: #16a34a;
+    font-size: 18px;
+    padding: 15px;
+}
+
+#pay:hover {
+    background-color: #15803d;
+}
+
+/* Shopping cart */
+#cartItems {
+    list-style: none;
+    padding: 0;
+}
+
+#cartItems li {
+    background-color: #f1f5f9;
+    padding: 10px;
+    margin-bottom: 7px;
+    border-radius: 5px;
+}
+
+/* Receipt styling */
+#receiptContent {
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    padding: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background-color: #f1f5f9;
+}
+
+.grand-total {
+    font-size: 22px;
+    font-weight: bold;
+    color: #15803d;
+}
+
+/* Feedback messages */
+#adminMessage,
+#checkoutMessage {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Section dividers */
+hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 25px 0;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
