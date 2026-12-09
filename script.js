@@ -111,3 +111,130 @@ function updateProductLists() {
         checkoutProducts.appendChild(checkoutOption);
     }
 }
+
+// Checkout HTML elements
+const units = document.getElementById("units");
+const cartItems = document.getElementById("cartItems");
+const checkoutMessage = document.getElementById("checkoutMessage");
+const receiptContent = document.getElementById("receiptContent");
+
+let transactionPaid = false;
+
+// Numeric keypad functionality
+const numberButtons = document.querySelectorAll(".number");
+
+numberButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        units.value = button.textContent;
+    });
+});
+
+// Add selected product to shopping cart
+document.getElementById("addToCart").addEventListener("click", function () {
+
+    let index = checkoutProducts.value;
+    let quantity = Number(units.value);
+
+    // Check if the transaction is already paid
+    if (transactionPaid) {
+        checkoutMessage.textContent = "Please start a new transaction.";
+        checkoutMessage.style.color = "red";
+        return;
+    }
+
+    // Check if a product is selected
+    if (index === "") {
+        checkoutMessage.textContent = "Please select a product.";
+        checkoutMessage.style.color = "red";
+        return;
+    }
+
+    // Check if a valid quantity is selected
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 9) {
+        checkoutMessage.textContent = "Please select between 1 and 9 units.";
+        checkoutMessage.style.color = "red";
+        return;
+    }
+
+    let product = products[index];
+
+    // Check if the product has a valid price
+    if (product.price <= 0) {
+        checkoutMessage.textContent = "Please set the product price first.";
+        checkoutMessage.style.color = "red";
+        return;
+    }
+
+    // Check whether the product is already in the cart
+    let existingItem = cart.find(function (item) {
+        return item.name === product.name;
+    });
+
+    if (existingItem) {
+
+        // Prevent purchasing more than 9 units
+        if (existingItem.quantity + quantity > 9) {
+            checkoutMessage.textContent =
+                "Maximum 9 units per product.";
+            checkoutMessage.style.color = "red";
+            return;
+        }
+
+        existingItem.quantity += quantity;
+
+    } else {
+
+        // Add a new item to the cart
+        cart.push({
+            name: product.name,
+            price: product.price,
+            quantity: quantity
+        });
+    }
+
+    updateCart();
+
+    checkoutMessage.textContent =
+        product.name + " added to cart.";
+
+    checkoutMessage.style.color = "green";
+
+    units.value = "";
+    checkoutProducts.value = "";
+});
+
+// Display shopping cart items
+function updateCart() {
+
+    cartItems.innerHTML = "";
+
+    for (let i = 0; i < cart.length; i++) {
+
+        let item = cart[i];
+        let total = item.price * item.quantity;
+
+        let listItem = document.createElement("li");
+
+        listItem.textContent =
+            item.name + " x " + item.quantity +
+            " - $" + total.toFixed(2);
+
+        cartItems.appendChild(listItem);
+    }
+}
+
+// Start a new transaction
+document.getElementById("newTransaction").addEventListener("click", function () {
+
+    cart = [];
+    transactionPaid = false;
+
+    units.value = "";
+    checkoutProducts.value = "";
+    checkoutMessage.textContent = "";
+
+    receiptContent.innerHTML =
+        "<p>No completed transaction.</p>";
+
+    updateCart();
+});
